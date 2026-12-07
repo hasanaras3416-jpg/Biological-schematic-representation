@@ -1,22 +1,40 @@
-# Hücresel Solunum Reaksiyonları – Canlı Şema Modeli
+# ⚡ Enerji Atlası — 10. Sınıf Biyoloji, Tema 1: Enerji
 
-10. sınıf Biyoloji **10.1.7 Hücresel Solunum Reaksiyonları Modeli** performans görevi için hazırlanmış, tarayıcıda çalışan animasyonlu şema.
+Tema 1'deki 10 etkinliğin her biri için **adım adım ilerleyen, animasyonlu ve etkileşimli şemalar** içeren, tarayıcıda çalışan bir öğrenme sitesi.
 
-## Neler gösteriliyor?
-1. **Glikoliz** (sitoplazma): Glukoz → 2 Pirüvat, net 2 ATP, 2 NADH
-2. **Pirüvat oksidasyonu** (matriks): 2 Asetil-KoA, 2 CO₂, 2 NADH
-3. **Krebs döngüsü** (matriks): 2 tur → 4 CO₂, 6 NADH, 2 FADH₂, 2 ATP
-4. **ETS ve ATP sentaz** (iç zar / krista): H⁺ pompalanır, O₂ son elektron alıcısı → H₂O, ~28 ATP
+## Konular
 
-Toplam: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ~32 ATP
+| Kod | Konu | İçerik |
+|---|---|---|
+| BİY.10.1.1 | Canlılar İçin Enerjinin Gerekliliği | Enerji akışı, ATP'nin yapısı, ATP ⇄ ADP döngüsü, ATP üretim yolları |
+| BİY.10.1.2 | Fotosentez Reaksiyonları | Kloroplast, ışığa bağlı tepkimeler, Calvin döngüsü |
+| BİY.10.1.3 | Kontrollü Deney | Deney basamakları, **sanal Elodea deneyi**, iyot testi, bromtimol mavisi |
+| BİY.10.1.4 | Işık Olmadan Yaşam | Hidrotermal bacalar, kemosentez, nitrifikasyon |
+| BİY.10.1.5 | Sindirim Sistemlerini Karşılaştırma | Hücre içi/dışı sindirim, hidra, solucan, kuş, geviş getiren |
+| BİY.10.1.6 | İnsanda Sindirim, Emilim ve Taşıma | Sindirim kanalı, enzimler, villus, taşıma |
+| BİY.10.1.7 | Hücresel Solunum | Glikoliz, pirüvat oksidasyonu, Krebs, ETS, ATP hesabı |
+| BİY.10.1.8 | Besin Gruplarından Enerji | Ortak yol, kullanım sırası, kcal/g, protein yıkımı |
+| BİY.10.1.9 | Fermantasyon | O₂ var/yok, laktik asit, etil alkol, karşılaştırma |
+| BİY.10.1.10 | Besinlerin Enerji Değerleri | Kalori, **sanal kalorimetre**, besin grafiği, **tabak hesaplayıcı** |
 
-## Özellikler
-- Molekülleri hareket eden canlı animasyon (glukoz, pirüvat, NADH, elektronlar, H⁺, O₂, ATP…)
-- Basamak basamak ya da tamamını oynatma, duraklatma, hız ayarı, sürekli tekrar
-- ATP / NADH / FADH₂ / CO₂ / O₂ / H₂O sayaçları
-- Yapıların üzerine gelince açıklama (dış zar, iç zar, krista, matriks, zarlar arası boşluk, ETS proteinleri, ATP sentaz)
-- Özet tablo: her basamağın gerçekleştiği yer ve ATP üretimi
+Her konuda: kısa sahneler (her sahne tek fikir) · adım adım açıklama · yapıların üzerine gelince açıklama · mini test.
 
 ## Nasıl açılır?
-- **Bilgisayarda:** `index.html` dosyasını çift tıklayarak tarayıcıda aç. İnternet gerekmez.
-- **İnternetten (GitHub Pages):** Repo → *Settings* → *Pages* → *Source: Deploy from a branch* → dalı seç, klasör `/ (root)` → *Save*. Birkaç dakika sonra verilen bağlantıdan açılır.
+
+- **Bilgisayarda:** Repoyu indir (Code → Download ZIP), klasörü aç ve `index.html` dosyasına çift tıkla. İnternet gerekmez.
+- **İnternetten (GitHub Pages):** Repo → *Settings* → *Pages* → *Deploy from a branch* → dalı ve `/ (root)` klasörünü seç → *Save*. Birkaç dakika sonra verilen bağlantıyla her yerden açılır.
+
+## Kullanım ipuçları
+
+- **← / →** tuşları sahneler arasında geçiş yapar, **Boşluk** animasyonu yeniden oynatır.
+- **⛶ Tam ekran** ile sınıfta tahtaya yansıtmak kolaylaşır.
+- Kendi adını sitenin altına eklemek için `js/engine.js` dosyasının başındaki `const HAZIRLAYAN = '';` satırına adını yaz.
+
+## Dosya yapısı
+
+```
+index.html            Sayfa iskeleti ve menü
+css/site.css          Tasarım
+js/engine.js          Sahne motoru, menü, test sistemi
+js/konular/k01…k10    Her konunun sahneleri ve test soruları
+```

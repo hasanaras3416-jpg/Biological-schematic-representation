@@ -3,210 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hücresel Solunum – Canlı Şema Modeli</title>
-<link rel="stylesheet" href="style.css">
+<title>Enerji Atlası · 10. Sınıf Biyoloji</title>
+<meta name="description" content="10. sınıf Biyoloji Tema 1: Enerji konularının animasyonlu, etkileşimli şemaları.">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Hücresel Solunum Reaksiyonları – Canlı Şema</h1>
-    <p class="sub">10.1.7 · Glikoliz → Pirüvat Oksidasyonu → Krebs Döngüsü → ETS ve ATP Üretimi</p>
-  </div>
-  <div class="equation" id="equation">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + <b>~32 ATP</b></div>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="logo">⚡</span><span><b>Enerji Atlası</b><small>10. Sınıf Biyoloji · Tema 1</small></span></a>
+  <nav>
+    <a href="#/" class="navlink nav-home">Ana sayfa</a>
+    <div class="dropdown">
+      <button class="navlink" id="menuBtn" aria-expanded="false">Konular ▾</button>
+      <div class="menu" id="menu"></div>
+    </div>
+  </nav>
 </header>
 
-<main>
-  <section class="stage-wrap">
-    <svg id="diagram" viewBox="0 0 1280 780" role="img" aria-label="Hücresel solunum şeması">
-      <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
-        </marker>
-        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="3" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <radialGradient id="cytoGrad" cx="30%" cy="30%" r="90%">
-          <stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#fdecc8"/>
-        </radialGradient>
-        <radialGradient id="matrixGrad" cx="50%" cy="45%" r="70%">
-          <stop offset="0" stop-color="#fffaf5"/><stop offset="1" stop-color="#fde4d4"/>
-        </radialGradient>
-      </defs>
+<main id="app"></main>
 
-      <!-- ===== HÜCRE / SİTOPLAZMA ===== -->
-      <rect x="10" y="10" width="1260" height="760" rx="40" fill="url(#cytoGrad)" data-tip="<b>Sitoplazma</b><br>Hücre zarı ile çekirdek arasındaki sıvı kısım. <b>Glikoliz</b> burada gerçekleşir."/>
-      <rect x="10" y="10" width="1260" height="760" rx="40" fill="none" stroke="#e0a84a" stroke-width="6" pointer-events="stroke" data-tip="<b>Hücre zarı</b><br>Glukoz ve O₂ hücreye buradan girer, CO₂ buradan çıkar."/>
-      <text x="40" y="48" class="region-label">SİTOPLAZMA</text>
-
-      <!-- ===== MİTOKONDRİ YAPISI ===== -->
-      <g id="mito">
-        <rect x="420" y="40" width="830" height="700" rx="150" fill="#ffd6bf" data-tip="<b>Zarlar arası boşluk</b><br>Dış zar ile iç zar arasındaki bölge. ETS sırasında H⁺ iyonları buraya pompalanır ve burada birikir."/>
-        <rect x="420" y="40" width="830" height="700" rx="150" fill="none" stroke="#c2410c" stroke-width="16" pointer-events="stroke" data-tip="<b>Dış zar</b><br>Mitokondriyi çevreleyen düz yapılı zar. Pirüvat buradan geçer."/>
-        <rect x="420" y="40" width="830" height="700" rx="150" fill="none" stroke="#fdba8c" stroke-width="7" pointer-events="none"/>
-
-        <rect x="470" y="90" width="730" height="560" rx="100" fill="url(#matrixGrad)" data-tip="<b>Matriks</b><br>İç zarın çevrelediği sıvı kısım. <b>Pirüvat oksidasyonu</b> ve <b>Krebs döngüsü</b> burada gerçekleşir. Kendi DNA’sı ve ribozomları bulunur."/>
-        <rect x="470" y="90" width="730" height="560" rx="100" fill="none" stroke="#be123c" stroke-width="16" pointer-events="stroke" data-tip="<b>İç zar</b><br>Kıvrımlı yapılı zar. <b>ETS</b> proteinleri ve <b>ATP sentaz</b> burada bulunur."/>
-        <rect x="470" y="90" width="730" height="560" rx="100" fill="none" stroke="#fda4af" stroke-width="7" pointer-events="none"/>
-        <g id="cristae"></g>
-
-        <text x="560" y="66" class="mito-title">MİTOKONDRİ</text>
-        <text x="1030" y="70" class="small-label" text-anchor="middle">Zarlar arası boşluk</text>
-        <text x="1100" y="275" class="region-label faint" text-anchor="middle">MATRİKS</text>
-        <text x="500" y="724" class="small-label">Zarlar arası boşluk (H⁺ birikir)</text>
-      </g>
-
-      <!-- ===== 1. GLİKOLİZ ===== -->
-      <g id="grp1" class="grp" data-tip="<b>1. Glikoliz</b><br>Yer: Sitoplazma · Net 2 ATP, 2 NADH, 2 Pirüvat">
-        <text x="190" y="82" class="step-title" text-anchor="middle">① GLİKOLİZ</text>
-        <polygon points="190,92 212,104 212,128 190,140 168,128 168,104" class="glucose-hex"/>
-        <text x="190" y="120" text-anchor="middle" class="hex-text">C₆</text>
-        <path id="pG1" d="M190,140 L190,262" class="flow"/>
-        <g class="node"><rect x="95" y="258" width="190" height="34" rx="10"/><text x="190" y="280" text-anchor="middle">Fruktoz-1,6-bifosfat (6C)</text></g>
-        <path id="pG2L" d="M190,292 C160,310 120,320 120,356" class="flow"/>
-        <path id="pG2R" d="M190,292 C220,310 260,320 260,356" class="flow"/>
-        <g class="node"><rect x="80" y="356" width="80" height="30" rx="10"/><text x="120" y="376" text-anchor="middle">G3P (3C)</text></g>
-        <g class="node"><rect x="220" y="356" width="80" height="30" rx="10"/><text x="260" y="376" text-anchor="middle">G3P (3C)</text></g>
-        <path id="pG3L" d="M120,386 L120,492" class="flow"/>
-        <path id="pG3R" d="M260,386 L260,492" class="flow"/>
-        <g class="node pyr"><rect x="75" y="494" width="90" height="30" rx="10"/><text x="120" y="514" text-anchor="middle">Pirüvat (3C)</text></g>
-        <g class="node pyr"><rect x="215" y="494" width="90" height="30" rx="10"/><text x="260" y="514" text-anchor="middle">Pirüvat (3C)</text></g>
-        <text x="290" y="190" class="note neg">2 ATP harcanır</text>
-        <text x="190" y="446" class="note pos" text-anchor="middle">4 ATP</text>
-        <text x="190" y="462" class="note nadh" text-anchor="middle">2 NADH</text>
-        <!-- Fermantasyon -->
-        <path d="M190,524 L190,606" class="flow dashed-gray"/>
-        <g class="ferment" data-tip="<b>Fermantasyon (oksijensiz)</b><br>O₂ yoksa pirüvat mitokondriye giremez; sitoplazmada laktik asit (kas hücresi) ya da etil alkol + CO₂ (maya) oluşur. Sadece glikolizin 2 ATP’si kazanılır.">
-          <rect x="60" y="608" width="260" height="52" rx="12"/>
-          <text x="190" y="630" text-anchor="middle">O₂ yoksa → Fermantasyon</text>
-          <text x="190" y="648" text-anchor="middle" class="ferment-sub">laktik asit / etil alkol (sadece 2 ATP)</text>
-        </g>
-      </g>
-
-      <!-- ===== 2. PİRÜVAT OKSİDASYONU ===== -->
-      <g id="grp2" class="grp" data-tip="<b>2. Pirüvat Oksidasyonu</b><br>Yer: Matriks · 2 Asetil-KoA, 2 CO₂, 2 NADH">
-        <path id="pPyrR" d="M305,509 C380,500 410,410 470,398 L572,392" class="flow"/>
-        <path id="pPyrL" d="M120,524 C130,575 330,575 400,500 C430,460 470,418 572,414" class="flow"/>
-        <text x="575" y="482" class="step-title" text-anchor="middle">② PİRÜVAT</text>
-        <text x="575" y="499" class="step-title" text-anchor="middle">OKSİDASYONU</text>
-        <g class="node acetyl"><rect x="530" y="430" width="90" height="26" rx="9"/><text x="575" y="448" text-anchor="middle">Asetil-KoA</text></g>
-        <path id="pAcKrebs" d="M575,400 C660,395 710,300 768.7,248.7" class="flow"/>
-      </g>
-
-      <!-- ===== 3. KREBS DÖNGÜSÜ ===== -->
-      <g id="grp3" class="grp">
-        <circle cx="850" cy="330" r="115" class="krebs-ring" data-tip="<b>3. Krebs Döngüsü</b><br>Yer: Matriks · Her glukoz için 2 tur döner.<br>Toplam: 4 CO₂, 6 NADH, 2 FADH₂, 2 ATP"/>
-        <path id="pKrebs" d="M768.7,248.7 A115,115 0 0,1 931.3,411.3 A115,115 0 0,1 768.7,248.7" fill="none" stroke="none"/>
-        <g id="krebsArrows"></g>
-        <text x="850" y="322" class="krebs-title" text-anchor="middle">③ KREBS</text>
-        <text x="850" y="342" class="krebs-title" text-anchor="middle">DÖNGÜSÜ</text>
-        <text x="850" y="362" class="small-label" text-anchor="middle" id="krebsTurn">her glukoz için 2 tur</text>
-        <text x="850" y="200" class="cyc-label" text-anchor="middle">Sitrat (6C)</text>
-        <text x="978" y="334" class="cyc-label">α-Ketoglutarat (5C)</text>
-        <text x="850" y="470" class="cyc-label" text-anchor="middle">Süksinat (4C)</text>
-        <text x="752" y="432" class="cyc-label" text-anchor="end">Oksaloasetat (4C)</text>
-      </g>
-
-      <!-- ===== 4. ETS + ATP SENTAZ ===== -->
-      <g id="grp4" class="grp">
-        <text x="492" y="552" class="step-title">④ ETS</text>
-        <text x="492" y="570" class="small-label">(iç zar)</text>
-        <path id="pNadhCI" d="M850,490 C790,560 660,540 625,603" class="flow"/>
-        <path id="pFadhCII" d="M850,490 C810,560 735,560 712,610" class="flow"/>
-        <path id="pElecI" d="M625,640 L760,650 L825,645 L885,676 L945,645 L945,602" fill="none" stroke="none"/>
-        <path id="pElecII" d="M712,640 L760,650 L825,645 L885,676 L945,645 L945,602" fill="none" stroke="none"/>
-        <path d="M625,640 L760,650 L825,645 L885,676 L945,645" class="e-track"/>
-        <path id="pO2" d="M30,712 C220,740 400,720 480,630 C540,575 880,570 945,592" class="flow o2flow"/>
-        <text x="40" y="704" class="o2-label">O₂ girişi →</text>
-
-        <g class="protein" data-tip="<b>Kompleks I</b><br>NADH elektronlarını buraya verir. Elektron enerjisiyle H⁺ zarlar arası boşluğa pompalanır.">
-          <rect x="598" y="605" width="54" height="86" rx="14" fill="#7c3aed"/><text x="625" y="653" text-anchor="middle">I</text></g>
-        <g class="protein" data-tip="<b>Kompleks II</b><br>FADH₂ elektronlarını buraya verir. H⁺ pompalamaz; bu yüzden FADH₂ daha az ATP sağlar.">
-          <rect x="692" y="612" width="40" height="48" rx="12" fill="#0891b2"/><text x="712" y="641" text-anchor="middle">II</text></g>
-        <g class="protein" data-tip="<b>Ubikinon (Q)</b><br>Elektronları I ve II’den III’e taşıyan küçük, zar içinde hareketli molekül.">
-          <circle cx="760" cy="650" r="12" fill="#f59e0b"/><text x="760" y="655" text-anchor="middle" class="tiny">Q</text></g>
-        <g class="protein" data-tip="<b>Kompleks III</b><br>Elektronlar geçerken H⁺ pompalanır.">
-          <rect x="798" y="605" width="54" height="86" rx="14" fill="#2563eb"/><text x="825" y="653" text-anchor="middle">III</text></g>
-        <g class="protein" data-tip="<b>Sitokrom c</b><br>Elektronları III’ten IV’e taşır.">
-          <circle cx="885" cy="678" r="12" fill="#dc2626"/><text x="885" y="683" text-anchor="middle" class="tiny">c</text></g>
-        <g class="protein" data-tip="<b>Kompleks IV</b><br>Elektronları son alıcı olan <b>O₂</b>’ye verir: ½O₂ + 2H⁺ + 2e⁻ → H₂O. Bu sırada H⁺ pompalanır.">
-          <rect x="918" y="605" width="54" height="86" rx="14" fill="#059669"/><text x="945" y="653" text-anchor="middle">IV</text></g>
-
-        <g class="synthase" data-tip="<b>ATP sentaz</b><br>Zarlar arası boşlukta biriken H⁺ iyonları bu enzimden matrikse geri akar. Akış enzimin başını döndürür ve ADP + Pᵢ → <b>ATP</b> üretilir (kemiozmoz).">
-          <rect x="1028" y="630" width="44" height="40" rx="8" fill="#a16207"/>
-          <rect x="1044" y="596" width="12" height="36" fill="#ca8a04"/>
-          <g id="atpHead"></g>
-        </g>
-        <text x="1092" y="574" class="small-label">ATP sentaz</text>
-        <text x="1092" y="590" class="small-label faint2">ADP + Pᵢ → ATP</text>
-      </g>
-
-      <!-- Hareketli moleküller -->
-      <g id="tokens"></g>
-    </svg>
-
-    <div class="counters">
-      <div class="counter c-atp"><span class="lbl">ATP (net)</span><span class="val" id="c-atp">0</span></div>
-      <div class="counter c-nadh"><span class="lbl">NADH</span><span class="val" id="c-nadh">0</span></div>
-      <div class="counter c-fadh"><span class="lbl">FADH₂</span><span class="val" id="c-fadh">0</span></div>
-      <div class="counter c-co2"><span class="lbl">CO₂ çıktı</span><span class="val" id="c-co2">0</span></div>
-      <div class="counter c-o2"><span class="lbl">O₂ kullanıldı</span><span class="val" id="c-o2">0</span></div>
-      <div class="counter c-h2o"><span class="lbl">H₂O oluştu</span><span class="val" id="c-h2o">0</span></div>
-    </div>
-
-    <div class="controls">
-      <button id="btnPlay" class="primary">▶ Tümünü oynat</button>
-      <button id="btnPause">⏸ Duraklat</button>
-      <button id="btnPrev">⏮ Önceki</button>
-      <button id="btnNext">Sonraki ⏭</button>
-      <button id="btnReset">↺ Sıfırla</button>
-      <label class="speed">Hız <input type="range" id="speed" min="0.5" max="3" step="0.25" value="1"><span id="speedVal">1×</span></label>
-      <label class="loop"><input type="checkbox" id="loop"> Sürekli tekrar</label>
-    </div>
-  </section>
-
-  <aside>
-    <ol class="steps" id="steps"></ol>
-    <div class="info" id="info"></div>
-    <div class="legend">
-      <h3>Molekül renkleri</h3>
-      <div class="legend-grid">
-        <span class="tk t-glu">Glukoz</span><span class="tk t-pyr">Pirüvat</span><span class="tk t-acetyl">Asetil-KoA</span>
-        <span class="tk t-nadh">NADH</span><span class="tk t-fadh">FADH₂</span><span class="tk t-atp">ATP</span>
-        <span class="tk t-co2">CO₂</span><span class="tk t-o2">O₂</span><span class="tk t-h2o">H₂O</span>
-        <span class="tk t-h">H⁺</span><span class="tk t-e">e⁻</span>
-      </div>
-      <p class="hint">💡 Şemadaki yapıların üzerine gel / dokun: açıklaması görünür.</p>
-    </div>
-  </aside>
-</main>
-
-<section class="tables">
-  <h2>Basamakların Özeti (1 glukoz için)</h2>
-  <div class="table-scroll">
-  <table>
-    <thead><tr><th>Basamak</th><th>Gerçekleşme yeri</th><th>O₂ gerekir mi?</th><th>ATP</th><th>NADH</th><th>FADH₂</th><th>CO₂</th></tr></thead>
-    <tbody>
-      <tr><td>1. Glikoliz</td><td>Sitoplazma</td><td>Hayır</td><td>+2 (net)</td><td>2</td><td>–</td><td>–</td></tr>
-      <tr><td>2. Pirüvat oksidasyonu</td><td>Mitokondri matriksi</td><td>Dolaylı</td><td>–</td><td>2</td><td>–</td><td>2</td></tr>
-      <tr><td>3. Krebs döngüsü</td><td>Mitokondri matriksi</td><td>Dolaylı</td><td>+2</td><td>6</td><td>2</td><td>4</td></tr>
-      <tr><td>4. ETS + ATP sentaz</td><td>Mitokondri iç zarı (krista)</td><td><b>Evet</b> (son e⁻ alıcısı)</td><td>~+28</td><td>(kullanılır)</td><td>(kullanılır)</td><td>–</td></tr>
-      <tr class="total"><td>TOPLAM</td><td>Sitoplazma + Mitokondri</td><td>6 O₂</td><td>~32</td><td>10</td><td>2</td><td>6</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="footnote">Not: Bazı ders kitaplarında toplam ATP miktarı 36–38 olarak geçer. Güncel hesaplamalarda (1 NADH ≈ 2,5 ATP, 1 FADH₂ ≈ 1,5 ATP) yaklaşık <b>30–32 ATP</b> kabul edilir. Model 32 ATP üzerinden çalışır.</p>
-  <h2>ATP Nerede Üretilir?</h2>
-  <div class="cards">
-    <div class="card"><h3>Substrat düzeyinde fosforilasyon</h3><p>Bir molekülden fosfat grubunun doğrudan ADP’ye aktarılması. <b>Glikoliz</b> (sitoplazma) ve <b>Krebs döngüsü</b>nde (matriks) görülür → 4 ATP.</p></div>
-    <div class="card"><h3>Oksidatif fosforilasyon</h3><p>ETS’de pompalanan H⁺ iyonlarının <b>ATP sentaz</b>dan geri akmasıyla (kemiozmoz) ATP üretimi. <b>İç zarda</b> gerçekleşir → ~28 ATP. ATP’nin büyük kısmı buradan gelir.</p></div>
-    <div class="card"><h3>Oksijenin rolü</h3><p>O₂, ETS’nin <b>son elektron alıcısıdır</b>. Elektronları ve H⁺’ları alarak suya dönüşür. O₂ olmazsa zincir tıkanır, NADH geri dönüşemez ve ATP üretimi büyük ölçüde durur.</p></div>
-  </div>
-</section>
-
-<footer>Hücresel Solunum Reaksiyonları Modeli · Biyoloji 10. Sınıf Performans Görevi</footer>
-
+<footer class="foot"><span id="footText"></span></footer>
 <div id="tooltip" role="tooltip"></div>
-<script src="script.js"></script>
+
+<script src="js/engine.js"></script>
+<script src="js/konular/k01-enerji.js"></script>
+<script src="js/konular/k02-fotosentez.js"></script>
+<script src="js/konular/k03-deney.js"></script>
+<script src="js/konular/k04-kemosentez.js"></script>
+<script src="js/konular/k05-sindirim-sistemleri.js"></script>
+<script src="js/konular/k06-insanda-sindirim.js"></script>
+<script src="js/konular/k07-hucresel-solunum.js"></script>
+<script src="js/konular/k08-besin-gruplari.js"></script>
+<script src="js/konular/k09-fermantasyon.js"></script>
+<script src="js/konular/k10-enerji-degerleri.js"></script>
+<script>App.start();</script>
 </body>
 </html>
