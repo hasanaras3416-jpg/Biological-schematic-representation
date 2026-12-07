@@ -28,7 +28,7 @@ Her konuda: kısa sahneler (her sahne tek fikir) · adım adım açıklama · ya
 
 - **← / →** tuşları sahneler arasında geçiş yapar, **Boşluk** animasyonu yeniden oynatır.
 - **Tam ekran** düğmesi ile sınıfta tahtaya yansıtmak kolaylaşır.
-- Kendi adını sitenin altına eklemek için `js/engine.js` dosyasının başındaki `const HAZIRLAYAN = '';` satırına adını yaz.
+- Kendi adını sitenin altına eklemek için `js/engine.js` dosyasının başındaki `const HAZIRLAYAN = '...';` satırını düzenle.
 
 ## Dosya yapısı
 

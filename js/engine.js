@@ -6,7 +6,7 @@
    ===================================================================== */
 
 /* Sitenin altında görünecek isim. Kendi adını yazabilirsin. */
-const HAZIRLAYAN = '';
+const HAZIRLAYAN = 'Hasan Aras Aslan';
 
 const NS = 'http://www.w3.org/2000/svg';
 
