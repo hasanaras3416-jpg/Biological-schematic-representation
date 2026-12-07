@@ -1,4 +1,4 @@
-# ⚡ Enerji Atlası — 10. Sınıf Biyoloji, Tema 1: Enerji
+# Enerji Atlası — 10. Sınıf Biyoloji, Tema 1: Enerji
 
 Tema 1'deki 10 etkinliğin her biri için **adım adım ilerleyen, animasyonlu ve etkileşimli şemalar** içeren, tarayıcıda çalışan bir öğrenme sitesi.
 
@@ -27,7 +27,7 @@ Her konuda: kısa sahneler (her sahne tek fikir) · adım adım açıklama · ya
 ## Kullanım ipuçları
 
 - **← / →** tuşları sahneler arasında geçiş yapar, **Boşluk** animasyonu yeniden oynatır.
-- **⛶ Tam ekran** ile sınıfta tahtaya yansıtmak kolaylaşır.
+- **Tam ekran** düğmesi ile sınıfta tahtaya yansıtmak kolaylaşır.
 - Kendi adını sitenin altına eklemek için `js/engine.js` dosyasının başındaki `const HAZIRLAYAN = '';` satırına adını yaz.
 
 ## Dosya yapısı

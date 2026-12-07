@@ -168,7 +168,7 @@ const App = (() => {
   /* --- Menü --- */
   function buildMenu() {
     const m = $('#menu');
-    m.innerHTML = topics.map(t => `<a href="#/konu/${t.id}" style="--c:${t.color}"><span class="num">${t.id}</span><span>${t.short || t.title}<small>${t.code}</small></span></a>`).join('');
+    m.innerHTML = `<div class="menu-inner"><p class="menu-title">Konular</p><div class="menu-grid">${topics.map(t => `<a href="#/konu/${t.id}"><span class="num">${String(t.id).padStart(2, '0')}</span>${t.short || t.title}</a>`).join('')}</div></div>`;
     const btn = $('#menuBtn');
     btn.onclick = e => { e.stopPropagation(); const o = m.classList.toggle('open'); btn.setAttribute('aria-expanded', o); };
     document.addEventListener('click', () => { m.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
@@ -176,34 +176,40 @@ const App = (() => {
   }
 
   /* --- Ana sayfa --- */
+  const pad = n => String(n).padStart(2, '0');
   function home() {
     gen++;
     document.title = 'Enerji Atlası · 10. Sınıf Biyoloji';
     app().innerHTML = `
     <section class="hero">
-      <div class="hero-text">
-        <span class="chip">10. Sınıf Biyoloji · Tema 1</span>
-        <h1>Enerji Atlası</h1>
-        <p>Canlılarda enerjinin <b>nereden geldiğini</b>, <b>nasıl dönüştüğünü</b> ve <b>nasıl kullanıldığını</b> adım adım ilerleyen animasyonlu şemalarla keşfet.</p>
-        <div class="hero-actions"><a class="btn primary" href="#/konu/1">Başla →</a><a class="btn" href="#konular">Tüm konular</a></div>
-      </div>
-      <div class="journey-wrap"><svg id="journey" viewBox="0 0 640 360" aria-label="Enerjinin yolculuğu"></svg><p class="journey-cap">Enerjinin yolculuğu: Bir basamağa tıkla, ilgili konuya git.</p></div>
+      <p class="eyebrow">10. Sınıf Biyoloji · Tema 1</p>
+      <h1>Enerji Atlası.</h1>
+      <p class="lede">Güneşten hücreye, enerjinin yolculuğu.<br>Adım adım ilerleyen şemalarla.</p>
+      <div class="ctas"><a class="pill" href="#/konu/1">Başla</a><a class="tlink" href="#konular">Konulara göz at <span>›</span></a></div>
     </section>
-    <section class="howto">
-      <div><b>1</b><span>Menüden ya da aşağıdan bir <b>konu</b> seç.</span></div>
-      <div><b>2</b><span>Her konu kısa <b>sahnelere</b> ayrılmıştır. Her sahne tek bir fikri anlatır.</span></div>
-      <div><b>3</b><span>Animasyon kendiliğinden oynar. <b>↻ Tekrar</b> ile yeniden izle, <b>←/→</b> tuşlarıyla geç.</span></div>
-      <div><b>4</b><span>Konunun sonunda <b>mini test</b> ile kendini dene.</span></div>
+    <section class="tile journey-tile">
+      <h2>Tek bir hikâye.</h2>
+      <p class="sub">Bir basamağa dokun, ilgili konuya git.</p>
+      <svg id="journey" viewBox="0 0 640 330" aria-label="Enerjinin yolculuğu"></svg>
     </section>
-    <h2 class="sec-title" id="konular">Konular</h2>
-    <section class="cards">
+    <section class="shelf" id="konular">
+      <h2 class="shelf-title">Konular. <span>On etkinlik, her biri sahne sahne.</span></h2>
+      <div class="cards">
       ${topics.map(t => `
-      <a class="card" href="#/konu/${t.id}" style="--c:${t.color}">
-        <div class="card-top"><span class="code">${t.code}</span><span class="icon">${t.icon}</span></div>
-        <h3>${t.id}. ${t.title}</h3>
-        <p>${t.summary}</p>
-        <span class="go">${t.scenes.length} sahne · ${t.quiz ? t.quiz.length : 0} soru →</span>
+      <a class="card" href="#/konu/${t.id}">
+        <span class="num">${pad(t.id)}</span>
+        <p class="code"><i class="dot" style="background:${t.color}"></i>${t.code}</p>
+        <h3>${t.short || t.title}</h3>
+        <p class="desc">${t.summary}</p>
+        <span class="more">${t.scenes.length} sahne · ${t.quiz ? t.quiz.length : 0} soru <b>›</b></span>
       </a>`).join('')}
+      </div>
+    </section>
+    <section class="features">
+      <div><h3>Sahne sahne.</h3><p>Her konu kısa sahnelere ayrılır. Her sahne tek bir fikri anlatır.</p></div>
+      <div><h3>Kendi hızında.</h3><p>Animasyonu duraklat, yavaşlat ya da yeniden oynat. ← → tuşlarıyla ilerle.</p></div>
+      <div><h3>Dokun, keşfet.</h3><p>Şemadaki yapıların üzerine gel; kısa açıklaması görünsün.</p></div>
+      <div><h3>Kendini dene.</h3><p>Her konunun sonunda açıklamalı kısa bir test var.</p></div>
     </section>`;
     drawJourney();
     window.scrollTo(0, 0);
@@ -212,30 +218,29 @@ const App = (() => {
   function drawJourney() {
     const svg = $('#journey');
     const nodes = [
-      { x: 70, y: 70, e: '☀️', t: 'Güneş', k: 1 },
-      { x: 230, y: 70, e: '🌿', t: 'Fotosentez', k: 2 },
-      { x: 400, y: 70, e: '🍞', t: 'Besin', k: 10 },
-      { x: 565, y: 70, e: '🍽️', t: 'Sindirim', k: 6 },
-      { x: 565, y: 250, e: '🩸', t: 'Emilim ve taşıma', k: 6 },
-      { x: 400, y: 250, e: '🔥', t: 'Hücresel solunum', k: 7 },
-      { x: 230, y: 250, e: '🔋', t: 'ATP', k: 1 },
-      { x: 70, y: 250, e: '🏃', t: 'Yaşamsal olaylar', k: 1 },
+      { x: 70, y: 60, e: '☀️', t: 'Güneş', k: 1 },
+      { x: 236, y: 60, e: '🌿', t: 'Fotosentez', k: 2 },
+      { x: 402, y: 60, e: '🍞', t: 'Besin', k: 10 },
+      { x: 568, y: 60, e: '🍽️', t: 'Sindirim', k: 6 },
+      { x: 568, y: 240, e: '🩸', t: 'Emilim ve taşıma', k: 6 },
+      { x: 402, y: 240, e: '🔥', t: 'Hücresel solunum', k: 7 },
+      { x: 236, y: 240, e: '🔋', t: 'ATP', k: 1 },
+      { x: 70, y: 240, e: '🏃', t: 'Yaşamsal olaylar', k: 1 },
     ];
     let s = DEFS;
-    const d = 'M70,70 L565,70 L565,250 L70,250';
-    s += `<path d="${d}" fill="none" stroke="#c7d2fe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
-    s += `<path d="${d}" fill="none" stroke="#6366f1" stroke-width="3" stroke-dasharray="10 10" class="live"/>`;
+    const d = 'M70,60 L568,60 L568,240 L70,240';
+    s += `<path d="${d}" fill="none" stroke="#d2d2d7" stroke-width="2" stroke-linejoin="round"/>`;
     nodes.forEach(n => {
-      s += `<a href="#/konu/${n.k}"><g class="jnode" transform="translate(${n.x},${n.y})"><circle r="40" fill="#fff" stroke="#6366f1" stroke-width="3" filter="url(#sh)"/><text y="13" text-anchor="middle" font-size="36">${n.e}</text><text y="66" text-anchor="middle" class="jlbl">${n.t}</text></g></a>`;
+      s += `<a href="#/konu/${n.k}"><g class="jnode" transform="translate(${n.x},${n.y})"><circle r="34" fill="#fff" stroke="#d2d2d7" stroke-width="1.5"/><text y="10" text-anchor="middle" font-size="28">${n.e}</text><text y="58" text-anchor="middle" class="jlbl">${n.t}</text></g></a>`;
     });
-    s += `<text x="320" y="166" text-anchor="middle" class="jside">Işık olmadan da olur: 🌋 Kemosentez</text>`;
-    s += `<text x="320" y="190" text-anchor="middle" class="jside">O₂ yoksa: 🍶 Fermantasyon</text>`;
+    s += `<text x="320" y="146" text-anchor="middle" class="jside">Işık yoksa: kemosentez</text>`;
+    s += `<text x="320" y="168" text-anchor="middle" class="jside">Oksijen yoksa: fermantasyon</text>`;
     s += '<g id="tok"></g>';
     svg.innerHTML = s;
     const api = makeApi(svg, {});
     const run = async () => {
       while (api.alive()) {
-        const t = api.tok('enerji', 'energy', 70, 70, { fs: 12 });
+        const t = api.tok('', '#0071e3', 70, 60, { r: 5 });
         await api.along(t, d, 9000, { ease: EASE.lin });
         t.remove();
       }
@@ -253,20 +258,21 @@ const App = (() => {
       document.title = `${t.id}. ${t.title} · Enerji Atlası`;
       const prev = topics.find(x => x.id === id - 1), next = topics.find(x => x.id === id + 1);
       app().innerHTML = `
-      <section class="topic-hero" style="--c:${t.color}">
-        <div><span class="code">${t.code} · ${t.id}. Etkinlik</span><h1>${t.icon} ${t.title}</h1><p>${t.summary}</p></div>
+      <section class="topic-hero">
+        <p class="eyebrow"><i class="dot" style="background:${t.color}"></i>${t.code} · Etkinlik ${t.id}</p>
+        <h1>${t.title}</h1><p class="lede">${t.summary}</p>
       </section>
-      <div class="tabs" id="tabs">${t.scenes.map((s, i) => `<button data-i="${i}"><span>${i + 1}</span>${s.title}</button>`).join('')}</div>
+      <div class="seg"><div class="tabs" id="tabs">${t.scenes.map((s, i) => `<button data-i="${i}">${s.title}</button>`).join('')}</div></div>
       <section class="stage-card" id="stageCard" style="--c:${t.color}">
         <div class="stage">
           <div class="stage-box" id="stageBox"><svg id="scene" viewBox="0 0 900 520"></svg><div id="htmlStage" class="html-stage"></div></div>
           <div class="caption" id="caption"></div>
           <div class="tools">
-            <button id="btnReplay" title="Tekrar oynat (Boşluk)">↻ Tekrar</button>
-            <button id="btnPause" title="Duraklat">⏸ Duraklat</button>
+            <button id="btnReplay" title="Tekrar oynat (Boşluk)">Tekrar oynat</button>
+            <button id="btnPause" title="Duraklat">Duraklat</button>
             <label class="speed">Hız <select id="speed"><option value="0.6">Yavaş</option><option value="1" selected>Normal</option><option value="1.6">Hızlı</option></select></label>
             <span class="spacer"></span>
-            <button id="btnFull" title="Tam ekran">⛶ Tam ekran</button>
+            <button id="btnFull" title="Tam ekran">Tam ekran</button>
           </div>
         </div>
         <aside class="explain">
@@ -274,13 +280,13 @@ const App = (() => {
           <h2 id="sceneTitle"></h2>
           <div class="scene-text" id="sceneText"></div>
           <div class="scene-panel" id="scenePanel"></div>
-          <div class="scene-nav"><button id="btnPrev">← Önceki</button><button id="btnNext" class="primary">Sonraki →</button></div>
+          <div class="scene-nav"><button id="btnPrev">Önceki</button><button id="btnNext" class="primary">Sonraki</button></div>
         </aside>
       </section>
-      ${t.quiz ? `<section class="quiz" id="quiz"><h2>🧠 Kendini Dene</h2><div id="quizBody"></div></section>` : ''}
+      ${t.quiz ? `<section class="quiz" id="quiz"><h2>Kendini dene.</h2><p class="sub">Cevabını seç; açıklaması hemen altında.</p><div id="quizBody"></div></section>` : ''}
       <nav class="pager">
-        ${prev ? `<a href="#/konu/${prev.id}" style="--c:${prev.color}">← ${prev.id}. ${prev.short || prev.title}</a>` : '<span></span>'}
-        ${next ? `<a href="#/konu/${next.id}" class="nx" style="--c:${next.color}">${next.id}. ${next.short || next.title} →</a>` : '<a href="#/" class="nx">Ana sayfa →</a>'}
+        ${prev ? `<a href="#/konu/${prev.id}"><small>Önceki konu</small>‹ ${prev.short || prev.title}</a>` : '<span></span>'}
+        ${next ? `<a href="#/konu/${next.id}" class="nx"><small>Sonraki konu</small>${next.short || next.title} ›</a>` : '<a href="#/" class="nx"><small>Bitti</small>Ana sayfa ›</a>'}
       </nav>`;
       $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
       $('#btnReplay').onclick = () => enter(sceneIdx);
@@ -310,7 +316,7 @@ const App = (() => {
   function setPaused(v) {
     paused = v;
     document.body.classList.toggle('paused', v);
-    const b = $('#btnPause'); if (b) b.textContent = v ? '▶ Devam' : '⏸ Duraklat';
+    const b = $('#btnPause'); if (b) b.textContent = v ? 'Devam et' : 'Duraklat';
   }
 
   function enter(i) {
@@ -326,10 +332,10 @@ const App = (() => {
     $('#scenePanel').innerHTML = s.panel || '';
     $('#caption').innerHTML = ''; $('#caption').classList.remove('in');
     $('#btnPrev').disabled = i === 0;
-    $('#btnNext').textContent = i === cur.scenes.length - 1 ? (cur.quiz ? 'Teste geç ↓' : 'Bitti ✓') : 'Sonraki →';
+    $('#btnNext').textContent = i === cur.scenes.length - 1 ? (cur.quiz ? 'Teste geç' : 'Bitti') : 'Sonraki';
     if (s.html) {
       svg.style.display = 'none'; hs.style.display = 'block'; hs.innerHTML = s.html;
-      $('#caption').innerHTML = '<span class="step">📋</span><span>Tabloyu satır satır inceleyin. Sağdaki açıklamayı okuyun.</span>';
+      $('#caption').innerHTML = '<span class="step">Tablo</span><span>Satır satır inceleyin; açıklama sağda.</span>';
     } else {
       hs.style.display = 'none'; svg.style.display = 'block';
       svg.setAttribute('viewBox', s.vb || '0 0 900 520');
@@ -361,8 +367,8 @@ const App = (() => {
       const ok = j === q.a; if (ok) score++;
       b.classList.add(ok ? 'right' : 'wrong');
       qd.querySelectorAll('.opts button')[q.a].classList.add('right');
-      qd.querySelector('.why').innerHTML = (ok ? '✅ Doğru! ' : '❌ Doğru cevap: ' + String.fromCharCode(65 + q.a) + '. ') + (q.w || '');
-      if (answered === t.quiz.length) $('#score').innerHTML = `Sonuç: <b>${score} / ${t.quiz.length}</b> ${score === t.quiz.length ? '🎉 Harika!' : '— istersen sahnelere dönüp tekrar izleyebilirsin.'}`;
+      qd.querySelector('.why').innerHTML = (ok ? '<b class="ok">Doğru.</b> ' : '<b class="no">Doğru cevap: ' + String.fromCharCode(65 + q.a) + '.</b> ') + (q.w || '');
+      if (answered === t.quiz.length) $('#score').innerHTML = `Sonuç: <b>${score} / ${t.quiz.length}</b> ${score === t.quiz.length ? 'Harika.' : '— sahnelere dönüp tekrar izleyebilirsin.'}`;
     };
   }
 
